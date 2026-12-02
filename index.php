@@ -1,3 +1,5 @@
+<?php include "assets/php/inc/infos.php"?>
+<?php session_start();?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,6 +33,12 @@
             <img src="assets/img/login.png" class="logo-index"></center></td>
         </tr>
     </table>
+<center>
+    <h1>Découvrez l'entreprise :</h1>
+        <p>TechSoultions est une entreprise dans le secteur de l'informatique.</p>
+        <p><center><?php echo "Nous sommes situés au : " . $adresse . ","; ?></center></p>
+        <p><center><?php echo "et joignable au : " . $telephone; ?></center></p>
+</center>
 <br></br>
 <br></br>
 <h1><center>Découvrez les nouveautés ainsi que nos offres !</center></h1>
@@ -62,7 +70,7 @@
                 <div class="news-card-content">
                     <h2>Un projet à concrétiser ?</h2>
                     <p>Expliquez-nous votre besoin et demandez un devis adapté à votre projet.</p>
-                    <a href="devis.html">Demander un devis</a>
+                    <a href="contact.php">Nous contacter</a>
                 </div>
             </article>
         </div>

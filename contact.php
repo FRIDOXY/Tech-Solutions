@@ -22,6 +22,13 @@
         <input type="email" id="email" name="email" required><br><br>
         <label for="message">Message :</label><br>
         <textarea id="message" name="message" rows="5" required></textarea><br><br>
+        <select id="type" name="type" required>
+            <option value="">Sélectionnez le type de message</option>
+            <option value="devis">Demande de devis</option>
+            <option value="question">Question</option>
+            <option value="probleme">Problème</option>
+            <option value="autre">Autre</option>
+        </select><br><br>
         <input type="submit" value="Envoyer">
     </form></center>
 <h1><center>Nos coordonnées :</center></h1>

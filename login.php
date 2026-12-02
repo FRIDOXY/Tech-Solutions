@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,17 +9,20 @@
 </head>
 <body>
     <?php include "assets/php/inc/menu.php"; ?>
+
     <main class="login-page">
-        <h1>Connexion</h1>
+        <center>
+            <h1>Connexion</h1>
+        </center>
         <form action="assets/php/verifier.php" method="post">
             <label for="identifiant">Identifiant :</label>
             <input type="text" id="identifiant" name="identifiant" required>
             <label for="motdepasse">Mot de passe :</label>
             <input type="password" id="motdepasse" name="motdepasse" required>
             <input type="submit" value="Se connecter">
-            <p>Vous n'avez pas de compte ? <a href="singin.php">Inscrivez-vous ici</a></p>
         </form>
     </main>
+
     <?php include "assets/php/inc/pied.php"; ?>
 </body>
 </html>

@@ -1,4 +1,7 @@
-<?php include "assets/php/inc/infos.php"; ?>
+<?php
+session_start();
+include "assets/php/inc/infos.php";
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -92,18 +95,6 @@
 <section id="Périphériques">
     <h2>Périphériques</h2>
     <p>Nous fournissons une large gamme de périphériques informatiques de qualité pour compléter votre setup.</p>
-</section>
-
-<section id="Catalogue">
-    <h2>Notre catalogue de produits</h2>
-    <p>Consultez les produits disponibles, classés par catégorie, avec leur référence et leur prix hors taxes.</p>
-    <p><a href="catalogue.php">Voir le catalogue de produits</a></p>
-</section>
-
-<section id="Devis">
-    <h2>Demander un devis</h2>
-    <p>Si vous souhaitez nous contacter pour plus d'informations, vous pouvez le faire via la rubrique <a href="contact.php">Nous contacter</a>.</p>
-    <p>Pour demander un devis, vous pouvez <a href="devis.html">cliquer ici </a>.</p>
 </section>
 
 <?php include "assets/php/inc/pied.php"; ?>

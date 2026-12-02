@@ -1,5 +1,5 @@
 <?php
-
+require "assets/php/inc/bdd.php";
 session_start();
 
 // Page réservée aux personnes connectées...

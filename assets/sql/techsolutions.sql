@@ -37,6 +37,23 @@ CREATE TABLE `utilisateurs` (
   `role` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `veille`
+--
+
+CREATE TABLE `veille` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `reference` char(9) NOT NULL,
+  `nom` varchar(255) NOT NULL,
+  `redacteur` varchar(100) NOT NULL,
+  `contenu` text NOT NULL,
+  `date_publication` date NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_veille_reference` (`reference`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Déchargement des données de la table `utilisateurs`
 --
