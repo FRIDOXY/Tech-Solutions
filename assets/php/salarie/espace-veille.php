@@ -1,7 +1,12 @@
 <?php 
 session_start();
 
-include __DIR__ . "../inc/infos.php";
+require __DIR__ . "/../inc/bdd.php";
+
+$requete = $pdo->query("SELECT reference, nom FROM veille ORDER BY date_publication DESC");
+$actualites = $requete->fetchAll();
+
+include "../inc/infos.php";
 ?>
 
 <!DOCTYPE html>
@@ -17,6 +22,9 @@ include __DIR__ . "../inc/infos.php";
     <h1>Rédiger un article de veille</h1>
 
 <main class="login-page">
+        <?php if (($_GET["supprime"] ?? "") === "1") { ?>
+            <p>L'article a bien été supprimé.</p>
+        <?php } ?>
         <?php if (($_GET["publie"] ?? "") === "1") { ?>
             <p>Votre article a bien été publié.</p>
         <?php } ?>
@@ -33,5 +41,22 @@ include __DIR__ . "../inc/infos.php";
         </form>
     </main>
     </center>
+    <section aria-label="Articles publiés">
+      <?php foreach ($actualites as $actualite) { ?>
+        <article>
+          <h2><?php echo htmlspecialchars($actualite["nom"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"); ?></h2>
+          <form action="modifier-article.php" method="post">
+            <input type="hidden" name="reference" value="<?php echo htmlspecialchars($actualite["reference"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"); ?>">
+            <button type="submit">Modifier</button>
+          </form>
+          <form action="action-modifier-article.php" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');">
+            <input type="hidden" name="reference" value="<?php echo htmlspecialchars($actualite["reference"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"); ?>">
+            <input type="hidden" name="action" value="supprimer">
+            <button type="submit" class="bouton-supprimer">Supprimer</button>
+          </form>
+        </article>
+      <?php } ?>
+    </section>
+
   </body>
 </html>

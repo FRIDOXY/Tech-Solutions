@@ -1,4 +1,7 @@
-<?php include "assets/php/inc/infos.php"; ?>
+<?php include "assets/php/inc/infos.php";
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

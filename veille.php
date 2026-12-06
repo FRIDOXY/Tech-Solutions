@@ -2,17 +2,6 @@
 require "assets/php/inc/bdd.php";
 session_start();
 
-// Page réservée aux personnes connectées...
-if (!isset($_SESSION["id"])) {
-    header("Location: connexion.php");
-    exit;
-}
-// ... et, parmi elles, à l'administrateur
-if ($_SESSION["role"] != "admin") {
-    header("Location: espace.php");
-    exit;
-}
-
 include "assets/php/inc/infos.php";
 
 $requete = $pdo->query(
@@ -57,9 +46,11 @@ $actualites = $requete->fetchAll();
                     </article>
                 <?php } ?>
             </section>
+            <?php if (!$actualites) { ?>
+                <p>Aucune actualité n'a été publiée pour le moment.</p>
+            <?php } ?>
         <?php } ?>
     </main>
-
-    <?php include "assets/php/inc/pied.php"; ?>
+<?php include "assets/php/inc/pied.php"; ?>
 </body>
 </html>

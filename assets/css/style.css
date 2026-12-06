@@ -148,9 +148,50 @@ body > table {
     font-size: 1rem;
 }
 
+.veille-list {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+}
+
+.veille-article {
+    overflow: hidden;
+    border: 1px solid #d5dce2;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(21, 63, 96, 0.08);
+}
+
+.veille-article header {
+    border-bottom: 1px solid #edf0f2;
+    background: #f8fafb;
+}
+
+.veille-article h2 {
+    margin: 0;
+    padding: 18px 20px 14px;
+}
+
+.veille-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 14px 20px 0;
+    color: #687782;
+    font-size: 0.92rem;
+}
+
+.veille-article-meta p {
+    margin: 0;
+}
+
+.veille-article-content {
+    padding: 16px 20px 12px;
+}
+
 .veille-article-id {
     display: block;
-    margin: 0 16px 16px;
+    margin: 0 20px 16px;
     color: #687782;
     font-size: 0.75rem;
     text-align: left;

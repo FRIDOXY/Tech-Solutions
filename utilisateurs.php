@@ -1,15 +1,8 @@
 <?php
 require "assets/php/inc/bdd.php";
 session_start();
-
-// Page réservée aux personnes connectées...
-if (!isset($_SESSION["id"])) {
-    header("Location: connexion.php");
-    exit;
-}
-// ... et, parmi elles, à l'administrateur
-if ($_SESSION["role"] != "admin") {
-    header("Location: espace.php");
+if (!isset($_SESSION["role"])) {
+    header("Location: login.php");
     exit;
 }
 
@@ -32,6 +25,12 @@ $utilisateurs = $requete->fetchAll();
 
     <main class="users-container">
         <h1>Gestion des utilisateurs</h1>
+        <br></br>
+    <?php if ($_SESSION["role"] == "admin") { ?>
+    <h3>Vous pouvez aussi ajouter un utilisateur</h3>
+    <p><a href="assets/php/ajouter.php">Ajouter un utilisateur</a></p>
+    <?php } ?>
+    <br></br>
         <p class="subtitle">Les comptes du personnel</p>
         <p class="count">Nombre de comptes : <?php echo count($utilisateurs); ?></p>
 
@@ -42,7 +41,9 @@ $utilisateurs = $requete->fetchAll();
                     <th>Nom</th>
                     <th>Service</th>
                     <th>Rôle</th>
+                    <?php if ($_SESSION["role"] == "admin") { ?>
                     <th>Action</th>
+                    <?php } ?>
                 </tr>
             </thead>
             <tbody>
@@ -52,12 +53,14 @@ $utilisateurs = $requete->fetchAll();
                     <td><?php echo $u["nom"]; ?></td>
                     <td><?php echo $u["service"]; ?></td>
                     <td><?php echo $u["role"]; ?></td>
+                    <?php if ($_SESSION["role"] == "admin") { ?>
                     <td>
                     <form action="assets/php/supprimer.php" method="post">
                         <input type="hidden" name="id" value="<?php echo $u["id"]; ?>">
                         <button type="submit" class="bouton-supprimer">Supprimer</button>
                     </form>
                     </td>
+                    <?php } ?>
                 </tr>
                 <?php } ?>
             </tbody>

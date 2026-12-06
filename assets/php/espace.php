@@ -60,15 +60,15 @@ if (!$utilisateur) {
 
 
     <br></br>
+    <p><a href="boite-reception.php">Boîte de réception</a></p>
     <?php if ($_SESSION["role"] == "admin") { ?>
     <p><a href="../../utilisateurs.php">Gérer les utilisateurs</a></p>
     <?php } ?>
     <p><a href="inc/deconnect.php">Se déconnecter</a></p>
     <br></br>
-    <p><a href="ajouter.php">Ajouter un utilisateur</a></p>
 
     <?php if (in_array($_SESSION["role"], ["admin", "redacteur"])) { ?>
-    <p><a href="salarie/espace-veille.php">Ajouter un article de veille technologique</a></p>
+    <p><a href="salarie/espace-veille.php">Gérer les articles de veille technologique</a></p>
     <?php } ?>
 
   </center>
